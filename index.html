@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kas & Info RT</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6fe;--card:#fff;--ink:#102a63;--mut:#64748b;--blue:#1d5fe6;--soft:#dce9ff;--green:#d9f3e5;--red:#fde2e7;--yel:#fff0c9}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1326;--card:#162039;--ink:#e6edff;--mut:#9aabc9;--soft:#1d3160;--green:#14392b;--red:#45202a;--yel:#453612}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px 16px 110px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h1{font-size:20px;margin:0}h2{font-size:16px;margin:22px 0 10px}
+small{color:var(--mut);display:block}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px}
+.hero{background:linear-gradient(135deg,#2f7bff,#1747c4);color:#fff;padding:22px;border-radius:24px}
+.hero b{display:block;font-size:34px;margin:4px 0 16px}
+.hero .g{border-top:1px solid #ffffff55;padding-top:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.tile{border-radius:14px;padding:12px;background:var(--soft);border:0;color:inherit;font:inherit;text-align:left}
+.tile b{display:block}.in{background:var(--green)}.out{background:var(--red)}.warn{background:var(--yel)}
+.slider{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.slider>div{flex:0 0 90%;scroll-snap-align:center;background:var(--soft)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pre{white-space:pre-wrap}
+button.b,input,select,textarea{font:inherit;border-radius:12px;padding:9px 14px;border:1px solid var(--soft);background:var(--card);color:var(--ink)}
+button{cursor:pointer}button.b{background:var(--blue);color:#fff;border:0}
+button.s{background:none;border:0;color:var(--blue);font:600 13px inherit;padding:4px}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;display:flex;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -4px 20px #1d5fe622;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:600 11px 'Plus Jakarta Sans',sans-serif}
+nav button span{display:block;font-size:20px}nav button.on{color:var(--blue)}
+dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);width:min(92vw,420px)}
+label{display:block;margin-bottom:10px}label>*{width:100%;margin-top:4px}
+:focus-visible{outline:3px solid #ffad1f}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<script>
+// ISI DUA BARIS INI (Supabase > Project Settings > API)
+const URL_SB='https://PROJECT-ANDA.supabase.co', KEY='ANON_KEY_ANDA';
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
+const today=()=>new Date().toLocaleDateString('sv');
+const tgl=d=>d?new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'-';
+const ts=r=>`<small>Diperbarui ${new Date(r.updated_at).toLocaleString('id-ID')}</small>`;
+const sum=a=>a.reduce((t,r)=>t+Number(r.jumlah??r.total),0);
+let token=localStorage.getItem('rt'), D, page='Dashboard', bulan=today().slice(0,7), mode='bulan', blok='', acts=[];
+
+async function rpc(fn,body){
+  const r=await fetch(`${URL_SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const t=await r.text(), j=t?JSON.parse(t):null;
+  if(!r.ok) throw Error(j.message);
+  return j;
+}
+const admin=()=>D.me.role==='admin';
+const btn=(label,fn,cls='s')=>`<button class="${cls}" data-a="${acts.push(fn)-1}">${label}</button>`;
+document.onclick=e=>{const b=e.target.closest('[data-a]');if(b)acts[b.dataset.a]()};
+
+async function load(){
+  if(!token) return login();
+  try{D=await rpc('app_data',{p_token:token});render()}
+  catch(e){alert(e.message);if(e.message.includes('Sesi'))out()}
+}
+function login(){
+  $('#app').innerHTML=`<div class="hero"><b>Kas RT</b>Masuk dengan nomor rumah Anda</div>
+  <form class="card"><label>Nomor rumah<input name="u" placeholder="H225" required></label>
+  <label>Password<input name="p" type="password" required></label><button class="b">Masuk</button></form>`;
+  $('form').onsubmit=async e=>{e.preventDefault();const f=e.target;
+    try{const r=await rpc('app_login',{p_user:f.u.value,p_pass:f.p.value});
+      if(r.error) return alert(r.error);
+      localStorage.setItem('rt',token=r.token);load()}catch(x){alert(x.message)}};
+}
+function out(){rpc('app_logout',{p_token:token}).catch(()=>{});localStorage.removeItem('rt');token=null;page='Dashboard';login()}
+
+function form(title,fields,val,save){
+  const d=$('#dlg');
+  d.innerHTML=`<form><h2>${title}</h2>${fields.map(([n,l,t='text',o])=>{const v=esc(val[n]);
+    return `<label>${l}${o?`<select name="${n}">${o.map(([k,x])=>`<option value="${k}" ${String(val[n])===String(k)?'selected':''}>${esc(x)}</option>`).join('')}</select>`
+    :t==='area'?`<textarea name="${n}" rows="4">${v}</textarea>`:`<input name="${n}" type="${t}" value="${v}">`}</label>`}).join('')}
+    <button class="b">Simpan</button> <button type="button" class="s">Batal</button></form>`;
+  d.querySelector('.s').onclick=()=>d.close();
+  d.querySelector('form').onsubmit=async e=>{e.preventDefault();
+    try{await save(Object.fromEntries(new FormData(e.target)));d.close();load()}catch(x){alert(x.message)}};
+  d.showModal();
+}
+const send=(aksi,d)=>rpc('app_admin',{p_token:token,p_aksi:aksi,d});
+
+const jenis=['jenis','Jenis','',[['kas','Kas'],['air','Air'],['lain','Pemasukan lain / saldo awal']]];
+const F={
+ users:[['username','Nomor rumah (H225)'],['nama','Nama'],['no_hp','No HP (4 angka terakhir = password)','tel']],
+ iuran:()=>[['user_id','Warga','',[['','- bukan dari warga -'],...D.users.map(u=>[u.id,u.username+' '+u.nama])]],jenis,['periode','Bulan','month'],['jumlah','Jumlah','number'],['lunas','Status','',[['false','Belum bayar'],['true','Lunas']]],['jatuh_tempo','Jatuh tempo','date'],['keterangan','Keterangan']],
+ pengeluaran:[['tanggal','Tanggal','date'],['kategori','Kategori','',['Konsumsi pertemuan','Aset / fasum','Dana sosial','Lainnya'].map(x=>[x,x])],['keterangan','Keterangan'],['jumlah','Jumlah','number']],
+ info:[['tanggal','Tanggal acara','date'],['kategori','Kategori','',['Jadwal ronda','Pertemuan warga','Kegiatan sosial','17 Agustus','Pengajian','Berita'].map(x=>[x,x])],['judul','Judul'],['isi','Isi informasi','area']]
+};
+const edit=(t,r={})=>form(r.id?'Ubah data':'Tambah data',typeof F[t]==='function'?F[t]():F[t],
+  {tanggal:today(),periode:bulan,lunas:false,...r,...(r.periode&&{periode:r.periode.slice(0,7)})},d=>send(t,{...d,id:r.id}));
+const tools=(t,r)=>admin()?btn('Ubah',()=>edit(t,r))+btn('Hapus',async()=>{if(confirm('Hapus data ini?')){await send('hapus',{tabel:t,id:r.id}).catch(e=>alert(e.message));load()}}):'';
+const add=(t,l)=>admin()?btn(l,()=>edit(t),'b'):'';
+const none=h=>h||'<div class="card"><small>Belum ada data.</small></div>';
+
+const bill=r=>`<div class="card ${r.lunas?'':'warn'}"><div class="row"><div><b>${esc(r.username||'Lain')} ${esc(r.nama||r.keterangan)}</b>
+ <small>${r.jenis}, ${r.periode.slice(0,7)}. ${r.lunas?'Lunas '+tgl(r.paid_at):'Belum bayar, jatuh tempo '+tgl(r.jatuh_tempo)}</small></div><b>${rp(r.jumlah)}</b></div>${ts(r)}
+ ${admin()&&!r.lunas?btn('Tandai lunas',async()=>{await send('iuran',{...r,periode:r.periode.slice(0,7),lunas:true}).catch(e=>alert(e.message));load()}):''}${tools('iuran',r)}</div>`;
+const news=n=>`<div class="card"><small>${esc(n.kategori)}, ${tgl(n.tanggal)}</small><b>${esc(n.judul)}</b><div class="pre">${esc(n.isi)}</div>${tools('info',n)}</div>`;
+const pick=()=>`<div class="row card"><select id="mode"><option value="bulan">Per bulan</option><option value="tahun" ${mode==='tahun'?'selected':''}>Per tahun</option></select><input id="bln" type="month" value="${bulan}"></div>`;
+const inP=s=>s.startsWith(mode==='tahun'?bulan.slice(0,4):bulan);
+
+const V={
+ Dashboard(){
+  const now=today().slice(0,7), R=D.rekap, K=D.pengeluaran;
+  const masuk=sum(R.filter(r=>r.bulan===now)), keluar=sum(K.filter(r=>r.tanggal.startsWith(now)));
+  const awal=sum(R.filter(r=>r.bulan<now))-sum(K.filter(r=>r.tanggal.slice(0,7)<now));
+  const due=j=>D.iuran.filter(r=>r.jenis===j&&!r.lunas);
+  return `<div class="hero">Saldo kas<b>${rp(sum(R)-sum(K))}</b><div class="g"><div>↑ Pemasukan<br><strong>${rp(masuk)}</strong></div><div>↓ Pengeluaran<br><strong>${rp(keluar)}</strong></div></div></div>
+  <h2>Informasi RT</h2><div class="slider">${none(D.info.slice(0,5).map(news).join(''))}</div><small>Geser untuk melihat lainnya</small>
+  <h2>Rekap bulan ini</h2><div class="g"><div class="tile">Saldo awal<b>${rp(awal)}</b></div><div class="tile in">Masuk<b>${rp(masuk)}</b></div><div class="tile out">Keluar<b>${rp(keluar)}</b></div></div>
+  <h2>Tagihan air ${admin()?'semua akun':'Anda'}</h2>${none(D.iuran.filter(r=>r.jenis==='air'&&(!r.lunas||r.periode.startsWith(now))).map(bill).join(''))}
+  <h2>Pengingat kas</h2>${due('kas').map(bill).join('')||'<div class="card in">Tidak ada tunggakan kas.</div>'}`;
+ },
+ Pemasukan(){
+  const R=D.rekap.filter(r=>inP(r.bulan));
+  const list=D.iuran.filter(r=>inP(r.periode)&&(!blok||(r.username||'Lain')[0]===blok)).sort((a,b)=>a.lunas-b.lunas);
+  return `${pick()}<div class="g">${[...'EFGH'].map(b=>{const t=`Blok ${b}<b>${rp(sum(R.filter(r=>r.blok===b)))}</b>`;
+    return admin()?btn(t,()=>{blok=blok===b?'':b;render()},'tile in'):`<div class="tile in">${t}</div>`}).join('')}</div>
+  <h2>Total ${rp(sum(R))}</h2>
+  ${admin()?`${add('iuran','Catat pemasukan')} ${btn('Buat tagihan semua warga',()=>form('Tagihan massal',[['jenis','Jenis','',[['kas','Kas'],['air','Air']]],['periode','Bulan','month'],['jumlah','Jumlah per rumah','number'],['jatuh_tempo','Jatuh tempo','date']],{periode:bulan},d=>send('tagihan',d)),'b')}
+  <h2>${blok?'Blok '+blok:'Semua blok'}, belum bayar di atas</h2>${none(list.map(bill).join(''))}`:''}`;
+ },
+ Pengeluaran(){
+  const K=D.pengeluaran.filter(r=>inP(r.tanggal));
+  return `${pick()}<div class="card out">Total pengeluaran<h1>${rp(sum(K))}</h1></div>${add('pengeluaran','Catat pengeluaran')}<p></p>
+  ${none(K.map(r=>`<div class="card"><div class="row"><div><b>${esc(r.keterangan)}</b><small>${esc(r.kategori)}, ${tgl(r.tanggal)}</small></div><b>${rp(r.jumlah)}</b></div>${ts(r)}${tools('pengeluaran',r)}</div>`).join(''))}`;
+ },
+ Informasi(){return `${add('info','Tambah informasi')}<p></p>${none(D.info.map(n=>news(n)).join(''))}`},
+ Profil(){
+  const m=D.me, self=d=>rpc('app_profil',{p_token:token,d});
+  return `<div class="card"><h1>${esc(m.nama)}</h1><small>${esc(m.username)}, ${m.role}. HP ${esc(m.no_hp||'-')}</small></div>
+  ${admin()?'':`<div class="card"><b>Data pengontrak</b><div>Nama: ${esc(m.penyewa_nama||'-')}<br>Alamat asli: ${esc(m.alamat_asli||'-')}<br>Jumlah penghuni: ${m.jumlah_penghuni??'-'}</div>
+  ${btn('Ubah data pengontrak',()=>form('Data pengontrak',[['penyewa_nama','Nama pengontrak'],['alamat_asli','Alamat asli','area'],['jumlah_penghuni','Jumlah penghuni','number']],m,self))}</div>`}
+  ${btn('Ganti password',()=>form('Ganti password',[['password','Password baru (min. 6)','password']],{},self))} ${btn('Keluar',out,'b')}
+  ${admin()?`<h2>Akun warga</h2>${add('users','Tambah warga')}<p></p>${none(D.users.map(u=>`<div class="card"><b>${esc(u.username)} ${esc(u.nama)}</b><small>HP ${esc(u.no_hp)}</small>
+  ${u.penyewa_nama?`<div>Dikontrak: ${esc(u.penyewa_nama)}, ${u.jumlah_penghuni??'?'} orang. Asal: ${esc(u.alamat_asli)}</div>`:''}${ts(u)}${tools('users',u)}</div>`).join(''))}`:''}`;
+ }
+};
+function render(){
+  acts=[];
+  $('#app').innerHTML=`<header><h1>${page}</h1><small>${esc(D.me.username)}</small></header>${V[page]()}
+  <nav>${[['Dashboard','🏠'],['Pemasukan','📈'],['Pengeluaran','📉'],['Informasi','ℹ️'],['Profil','👤']].map(([p,i])=>btn(`<span>${i}</span>${p}`,()=>{page=p;blok='';render();scrollTo(0,0)},p===page?'on':'')).join('')}</nav>`;
+  if($('#mode')){$('#mode').onchange=e=>{mode=e.target.value;render()};$('#bln').onchange=e=>{bulan=e.target.value||bulan;render()}}
+}
+load();
+</script>
+</body>
+</html>
