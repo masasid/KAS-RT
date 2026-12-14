@@ -38,7 +38,6 @@ body{background:linear-gradient(160deg,var(--soft),var(--bg) 320px) no-repeat va
 .dots{text-align:center;margin:8px}.dots i{display:inline-block;width:9px;height:9px;border-radius:9px;background:#94a3b866;margin:3px;transition:width .2s}.dots i.on{width:22px;background:var(--blue)}
 .tile small{font-size:11px}.tile b{font-size:13px}.tile .dot{width:30px;height:30px;font-size:16px;margin-bottom:6px}
 .rem{display:flex;gap:12px;align-items:center;background:var(--yel)}.rem>div{flex:1}.rem .b{padding:8px 12px;font-size:12px}
-header svg{width:40px;height:40px}
 nav svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:currentColor}
 nav button{border-bottom:3px solid transparent;padding:4px 0}nav button.on{border-color:var(--blue)}
 body{background:#fff}
