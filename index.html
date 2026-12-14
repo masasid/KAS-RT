@@ -5,223 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kas & Info RT</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#f3f6fe;--card:#fff;--ink:#102a63;--mut:#64748b;--blue:#1d5fe6;--soft:#dce9ff;--green:#d9f3e5;--red:#fde2e7;--yel:#fff0c9}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px 'Plus Jakarta Sans',system-ui,sans-serif}
-main{max-width:520px;margin:auto;padding:16px 16px 110px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-h1{font-size:20px;margin:0}h2{font-size:16px;margin:22px 0 10px}
-small{color:var(--mut);display:block}
-.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px}
-.hero{background:linear-gradient(135deg,#2f7bff,#1747c4);color:#fff;padding:22px;border-radius:24px}
-.hero b{display:block;font-size:34px;margin:4px 0 16px}
-.hero .g{border-top:1px solid #ffffff55;padding-top:14px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
-.tile{border-radius:14px;padding:12px;background:var(--soft);border:0;color:inherit;font:inherit;text-align:left}
-.tile b{display:block}.in{background:var(--green)}.out{background:var(--red)}.warn{background:var(--yel)}
-.slider{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
-.slider>div{flex:0 0 90%;scroll-snap-align:center;background:var(--soft)}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.pre{white-space:pre-wrap}
-button.b,input,select,textarea{font:inherit;border-radius:12px;padding:9px 14px;border:1px solid var(--soft);background:var(--card);color:var(--ink)}
-button{cursor:pointer}button.b{background:var(--blue);color:#fff;border:0}
-button.s{background:none;border:0;color:var(--blue);font:600 13px inherit;padding:4px}
-nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;display:flex;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -4px 20px #1d5fe622;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
-nav button{flex:1;background:none;border:0;color:var(--mut);font:600 11px 'Plus Jakarta Sans',sans-serif}
-nav button span{display:block;font-size:20px}nav button.on{color:var(--blue)}
-dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);width:min(92vw,420px)}
-label{display:block;margin-bottom:10px}label>*{width:100%;margin-top:4px}
-:focus-visible{outline:3px solid #ffad1f}
-body{background:linear-gradient(160deg,var(--soft),var(--bg) 320px) no-repeat var(--bg)}
-.card{box-shadow:0 6px 20px #1d5fe614}
-.hero{position:relative;overflow:hidden;box-shadow:0 12px 26px #1d5fe655}.hero b{white-space:nowrap;font-size:clamp(28px,9vw,38px)}
-.wal{position:absolute;right:12px;top:10px;width:96px;opacity:.95}
-.io{display:flex;gap:8px;align-items:center}
-.dot{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#3cc47c;font-weight:800;font-size:20px}.dot.r{background:#ff6178}.dot.u{background:var(--blue)}
-.slider{scrollbar-width:none;margin-top:14px;border-radius:20px}.slider>div{flex:0 0 100%;margin:0;display:flex;align-items:center;gap:8px;min-height:160px}
-.slider .t{flex:1;min-width:0}.slider .t>b{display:block;font-size:17px;margin:8px 0 4px}
-.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px}
-.pill{background:var(--blue);color:#fff;border-radius:20px;padding:4px 12px;font-size:12px}
-.dots{text-align:center;margin:8px}.dots i{display:inline-block;width:9px;height:9px;border-radius:9px;background:#94a3b866;margin:3px;transition:width .2s}.dots i.on{width:22px;background:var(--blue)}
-.tile small{font-size:11px}.tile b{font-size:13px}.tile .dot{width:30px;height:30px;font-size:16px;margin-bottom:6px}
-.rem{display:flex;gap:12px;align-items:center;background:var(--yel)}.rem>div{flex:1}.rem .b{padding:8px 12px;font-size:12px}
-header svg{width:40px;height:40px}
-nav svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:currentColor}
-nav button{border-bottom:3px solid transparent;padding:4px 0}nav button.on{border-color:var(--blue)}
-body{background:#fff}
-.card{border:1px solid #e3ebfb;margin-bottom:16px;padding:16px}
-.hero{margin-bottom:16px}h1,h2{line-height:1.3}h2{margin:28px 0 14px}
-.g{gap:12px}.tile{border:1px solid #1d5fe61f;padding:14px 10px}
-.row{flex-wrap:wrap;gap:12px}.card small{margin-top:4px}.card .s{margin:8px 10px 0 0}
-.bar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e3ebfb}
-summary{cursor:pointer;font-weight:600;margin:18px 0}
-#print{display:none}
-@media print{main,dialog{display:none!important}body{background:#fff;color:#000}#print{display:block}#print td,#print th{border:1px solid #999;font-size:11px}}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <main id="app"></main>
 <dialog id="dlg"></dialog>
 <div id="print"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
 <script src="config.js"></script>
-<script>
-const {URL_SB,KEY}=window.RT_CONFIG||{};
-
-const $=s=>document.querySelector(s);
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
-const today=()=>new Date().toLocaleDateString('sv');
-const tgl=d=>d?new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'-';
-const ts=r=>`<small>Diperbarui ${new Date(r.updated_at).toLocaleString('id-ID')}</small>`;
-const sum=a=>a.reduce((t,r)=>t+Number(r.jumlah??r.total),0);
-let token=localStorage.getItem('rt'), D, page='Dashboard', bulan=today().slice(0,7), mode='bulan', sts='semua', jns='kas', blok='', acts=[];
-
-async function rpc(fn,body){
-  const r=await fetch(`${URL_SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const t=await r.text(), j=t?JSON.parse(t):null;
-  if(!r.ok) throw Error(j.message);
-  return j;
-}
-const admin=()=>D.me.role==='admin';
-const btn=(label,fn,cls='s')=>`<button class="${cls}" data-a="${acts.push(fn)-1}">${label}</button>`;
-document.onclick=e=>{const b=e.target.closest('[data-a]');if(b)acts[b.dataset.a]()};
-
-async function load(){
-  if(!token) return login();
-  try{D=await rpc('app_data',{p_token:token});render()}
-  catch(e){alert(e.message);if(e.message.includes('Sesi'))out()}
-}
-function login(){
-  $('#app').innerHTML=`<div class="hero"><b>KAS RT 02 RW 13</b>Puri Delta Asri 6</div>
-  <form class="card"><label>Nomor rumah<input name="u" placeholder="H225" required></label>
-  <label>Password<input name="p" type="password" required></label><button class="b">Masuk</button></form>`;
-  $('form').onsubmit=async e=>{e.preventDefault();const f=e.target;
-    try{const r=await rpc('app_login',{p_user:f.u.value.replace(/\s/g,''),p_pass:f.p.value.trim()});
-      if(r.error) return alert(r.error);
-      localStorage.setItem('rt',token=r.token);load()}catch(x){alert(x.message)}};
-}
-function out(){rpc('app_logout',{p_token:token}).catch(()=>{});localStorage.removeItem('rt');token=null;page='Dashboard';login()}
-
-function form(title,fields,val,save){
-  const d=$('#dlg');
-  d.innerHTML=`<form><h2>${title}</h2>${fields.map(([n,l,t='text',o])=>{const v=esc(val[n]);
-    return `<label>${l}${o?`<select name="${n}">${o.map(([k,x])=>`<option value="${k}" ${String(val[n])===String(k)?'selected':''}>${esc(x)}</option>`).join('')}</select>`
-    :t==='area'?`<textarea name="${n}" rows="4">${v}</textarea>`:`<input name="${n}" type="${t}" value="${v}">`}</label>`}).join('')}
-    <button class="b">Simpan</button> <button type="button" class="s">Batal</button></form>`;
-  d.querySelector('.s').onclick=()=>d.close();
-  d.querySelector('form').onsubmit=async e=>{e.preventDefault();
-    try{await save(Object.fromEntries(new FormData(e.target)));d.close();load()}catch(x){alert(x.message)}};
-  d.showModal();
-}
-const send=(aksi,d)=>rpc('app_admin',{p_token:token,p_aksi:aksi,d});
-
-const jenis=['jenis','Jenis','',[['kas','Kas'],['air','Air'],['lain','Pemasukan lain / saldo awal']]];
-const F={
- users:[['username','Nomor rumah (H225)'],['nama','Nama'],['no_hp','No HP (4 angka terakhir = password)','tel']],
- iuran:()=>[['user_id','Warga','',[['','- bukan dari warga -'],...D.users.map(u=>[u.id,u.username+' '+u.nama])]],jenis,['periode','Bulan','month'],['jumlah','Jumlah','number'],['lunas','Status','',[['false','Belum bayar'],['true','Lunas']]],['jatuh_tempo','Jatuh tempo','date'],['keterangan','Keterangan']],
- pengeluaran:[['tanggal','Tanggal','date'],['kategori','Kategori','',['Konsumsi pertemuan','Aset / fasum','Dana sosial','Lainnya'].map(x=>[x,x])],['keterangan','Keterangan'],['jumlah','Jumlah','number']],
- info:[['tanggal','Tanggal acara','date'],['kategori','Kategori','',['Jadwal ronda','Pertemuan warga','Kegiatan sosial','17 Agustus','Pengajian','Berita'].map(x=>[x,x])],['judul','Judul'],['isi','Isi informasi','area']]
-};
-const edit=(t,r={})=>form(r.id?'Ubah data':'Tambah data',typeof F[t]==='function'?F[t]():F[t],
-  {tanggal:today(),periode:bulan,lunas:false,...r,...(r.periode&&{periode:r.periode.slice(0,7)})},d=>send(t,{...d,id:r.id}));
-const tools=(t,r)=>admin()?btn('Ubah',()=>edit(t,r))+btn('Hapus',async()=>{if(confirm('Hapus data ini?')){await send('hapus',{tabel:t,id:r.id}).catch(e=>alert(e.message));load()}}):'';
-const add=(t,l)=>admin()?btn(l,()=>edit(t),'b'):'';
-const none=h=>h||'<div class="card"><small>Belum ada data.</small></div>';
-
-const bill=r=>`<div class="card ${r.lunas?'':'warn'}"><div class="row"><div><b>${esc(r.username||'Lain')} ${esc(r.nama||r.keterangan)}</b>
- <small>${r.jenis}, ${r.periode.slice(0,7)}. ${r.lunas?'Lunas '+tgl(r.paid_at):'Belum bayar, jatuh tempo '+tgl(r.jatuh_tempo)}</small></div><b>${rp(r.jumlah)}</b></div>${ts(r)}
- ${admin()&&!r.lunas?btn('Tandai lunas',async()=>{await send('iuran',{...r,periode:r.periode.slice(0,7),lunas:true}).catch(e=>alert(e.message));load()}):''}${tools('iuran',r)}</div>`;
-const news=n=>`<div class="card"><small>${esc(n.kategori)}, ${tgl(n.tanggal)}</small><b>${esc(n.judul)}</b><div class="pre">${esc(n.isi)}</div>${tools('info',n)}</div>`;
-const pick=()=>`<div class="row card"><select id="mode"><option value="bulan">Per bulan</option><option value="tahun" ${mode==='tahun'?'selected':''}>Per tahun</option></select><input id="bln" type="month" value="${bulan}"></div>`;
-const inP=s=>s.startsWith(mode==='tahun'?bulan.slice(0,4):bulan);
-
-function tombol(nama,sheets){
-  const label=nama+' '+(mode==='tahun'?bulan.slice(0,4):bulan)+(blok&&nama==='Pemasukan'?' blok '+blok:'');
-  return `<div class="bar">${btn('Export Excel',()=>{
-    const wb=XLSX.utils.book_new();
-    sheets.forEach(([n,rows])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),n));
-    XLSX.writeFile(wb,label+'.xlsx')},'b')}${btn('Export PDF',()=>{
-    $('#print').innerHTML=`<h1>${label}</h1>`+sheets.map(([n,rows])=>`<h2>${n}</h2><table>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(typeof c==='number'?rp(c):c)}</td>`).join('')}</tr>`).join('')}</table>`).join('');
-    window.print()},'b')}</div>`;
-}
-const V={
- Dashboard(){
-  const R=D.rekap, K=D.pengeluaran;
-  const masuk=sum(R.filter(r=>r.bulan===bulan)), keluar=sum(K.filter(r=>r.tanggal.startsWith(bulan)));
-  const awal=sum(R.filter(r=>r.bulan<bulan))-sum(K.filter(r=>r.tanggal.slice(0,7)<bulan));
-  const go=p=>()=>{page=p;render();scrollTo(0,0)};
-  const io=(c,i,l,v)=>`<div class="io"><span class="dot ${c}">${i}</span><div>${l}<br><strong>${rp(v)}</strong></div></div>`;
-  const news=D.info.slice(0,3);
-  const slides=(news.length?news:[{judul:'Selamat datang di web RT',isi:'Informasi kegiatan warga akan tampil di sini.'}]).map(n=>`<div class="card"><div class="t"><span class="pill">📣 ${esc(n.kategori||'Berita terbaru')}</span><b>${esc(n.judul)}</b><div class="clip">${esc(n.isi)}</div>${btn('Baca selengkapnya →',go('Informasi'),'b')}</div>
-   <svg width="80" viewBox="0 0 80 100" aria-hidden="true"><rect x="8" y="10" width="64" height="84" rx="8" fill="#2f6fe8"/><rect x="14" y="18" width="52" height="70" rx="4" fill="#fff"/><path d="M20 34l4 4 7-8M20 52l4 4 7-8M20 70l4 4 7-8" stroke="#3cc47c" stroke-width="3" fill="none"/><path d="M37 35h22M37 53h22M37 71h22" stroke="#c5d4f5" stroke-width="4"/><rect x="28" y="4" width="24" height="12" rx="5" fill="#94a9d8"/></svg></div>`).join('');
-  const remind=(j,icon,nama)=>{const d=D.iuran.filter(r=>r.jenis===j&&!r.lunas).sort((a,b)=>(a.jatuh_tempo||'9').localeCompare(b.jatuh_tempo||'9'));
-   const t=d[0]?.jatuh_tempo, h=t?Math.round((new Date(t)-new Date(today()))/864e5):null;
-   const info=!d.length?'Tidak ada tagihan tertunggak':admin()?`${d.length} tagihan belum dibayar`:h===null?'Belum dibayar':h<0?`Terlambat ${-h} hari`:h?`Jatuh tempo ${h} hari lagi`:'Jatuh tempo hari ini';
-   return `<div class="card rem"><span style="font-size:34px">${icon}</span><div><b>Pembayaran ${nama}</b><br>${info}<small>${d.length?tgl(t)+', '+rp(sum(d)):'Terima kasih'}</small></div>${btn('Lihat detail',go('Tagihan '+j),'b')}</div>`};
-  return `<div class="hero">Saldo kas RT<b>${rp(sum(R)-sum(K))}</b>
-  <svg class="wal" viewBox="0 0 100 80" aria-hidden="true"><circle cx="58" cy="22" r="20" fill="#ffc933"/><text x="58" y="29" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">Rp</text><rect x="12" y="30" width="72" height="46" rx="10" fill="#6ea8ff"/><rect x="60" y="43" width="32" height="20" rx="8" fill="#123c9c"/><circle cx="70" cy="53" r="4" fill="#fff"/></svg>
-  <div class="g">${io('','↑','Pemasukan',masuk)}${io('r','↓','Pengeluaran',keluar)}</div></div>
-  <div class="slider">${slides}</div><div class="dots">${[...Array(news.length||1)].map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
-  <div class="card"><div class="row"><h1>📊 Rekap</h1><input id="bln" type="month" value="${bulan}"></div><p></p>
-  <div class="g" style="grid-template-columns:repeat(3,1fr)">${[['','u','👛','Saldo awal',awal],['in','','↑','Total pemasukan',masuk],['out','r','↓','Total pengeluaran',keluar]].map(([c,k,i,l,v])=>`<div class="tile ${c}"><span class="dot ${k}">${i}</span><small>${l}</small><b>${rp(v)}</b></div>`).join('')}</div></div>
-  ${remind('air','💧','air')}${remind('kas','💰','kas')}`;
- },
- 'Tagihan air'(){return none(D.iuran.filter(r=>r.jenis==='air').map(bill).join(''))},
- 'Tagihan kas'(){return none(D.iuran.filter(r=>r.jenis==='kas').map(bill).join(''))},
- Pemasukan(){
-  const R=D.rekap.filter(r=>inP(r.bulan));
-  const blocks=`<div class="g">${[...'EFGH'].map(b=>{const t=`Blok ${b}<b>${rp(sum(R.filter(r=>r.blok===b)))}</b>`;
-    return admin()?btn(t,()=>{blok=blok===b?'':b;render()},'tile in'):`<div class="tile in">${t}</div>`}).join('')}</div><h2>Total ${rp(sum(R))}</h2>`;
-  if(!admin()) return pick()+blocks+tombol('Pemasukan',[['Rekap',[['Bulan','Blok','Jumlah'],...R.map(r=>[r.bulan,r.blok,Number(r.total)])]]]);
-  const bills=D.iuran.filter(r=>inP(r.periode)&&(!blok||(r.username||'Lain')[0]===blok));
-  const rows=D.users.filter(u=>!blok||u.username[0]===blok).map(u=>{
-    const t=bills.filter(r=>r.user_id===u.id&&r.jenis===jns), paid=t.filter(r=>r.lunas), due=t.filter(r=>!r.lunas);
-    return {u,paid:sum(paid),due:sum(due),st:!t.length?'Belum ada tagihan':due.length?'Belum bayar':'Sudah bayar'};
-  }).filter(x=>sts==='semua'||x.st===sts);
-  const opt=(v,list)=>list.map(([k,l])=>`<option value="${k}" ${k===v?'selected':''}>${l}</option>`).join('');
-  const head=['Rumah','Nama','Status','Dibayar','Tunggakan'];
-  const data=rows.map(x=>[x.u.username,x.u.nama||'',x.st,x.paid,x.due]);
-  const trans=[['Bulan','Rumah','Jenis','Status','Jumlah'],...bills.map(r=>[r.periode.slice(0,7),r.username||'Lain',r.jenis,r.lunas?'Lunas':'Belum',Number(r.jumlah)])];
-  return `${pick()}${blocks}<div class="bar">${add('iuran','Catat pemasukan')}${btn('Buat tagihan semua warga',()=>form('Tagihan massal',[['jenis','Jenis','',[['kas','Kas'],['air','Air']]],['periode','Bulan','month'],['jumlah','Jumlah per rumah','number'],['jatuh_tempo','Jatuh tempo','date']],{periode:bulan},d=>send('tagihan',d)),'b')}</div>
-  <h2>Status bayar ${blok?'blok '+blok:'per rumah'}</h2><div class="bar"><select id="jns">${opt(jns,[['kas','Kas'],['air','Air']])}</select><select id="sts">${opt(sts,[['semua','Semua status'],['Sudah bayar','Sudah bayar'],['Belum bayar','Belum bayar'],['Belum ada tagihan','Belum ada tagihan']])}</select></div>
-  <div class="card scroll"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${data.map(r=>`<tr>${r.map((c,i)=>`<td>${i>2?rp(c):esc(c)}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="5">Tidak ada rumah yang cocok.</td></tr>'}</table></div>
-  ${tombol('Pemasukan',[['Status '+jns,[head,...data]],['Transaksi',trans]])}
-  <details><summary>Rincian transaksi (ubah atau tandai lunas)</summary>${none(bills.sort((x,y)=>x.lunas-y.lunas).map(bill).join(''))}</details>`;
- },
- Pengeluaran(){
-  const K=D.pengeluaran.filter(r=>inP(r.tanggal));
-  const rows=[['Tanggal','Kategori','Keterangan','Jumlah'],...K.map(r=>[r.tanggal,r.kategori,r.keterangan,Number(r.jumlah)]),['','','Total',sum(K)]];
-  return `${pick()}<div class="card out">Total pengeluaran<h1>${rp(sum(K))}</h1></div><div class="bar">${add('pengeluaran','Catat pengeluaran')}</div>${tombol('Pengeluaran',[['Pengeluaran',rows]])}
-  ${none(K.map(r=>`<div class="card"><div class="row"><div><b>${esc(r.keterangan)}</b><small>${esc(r.kategori)}, ${tgl(r.tanggal)}</small></div><b>${rp(r.jumlah)}</b></div>${ts(r)}${tools('pengeluaran',r)}</div>`).join(''))}`;
- },
- Informasi(){return `${add('info','Tambah informasi')}<p></p>${none(D.info.map(n=>news(n)).join(''))}`},
- Profil(){
-  const m=D.me, self=d=>rpc('app_profil',{p_token:token,d});
-  return `<div class="card"><h1>${esc(m.nama)}</h1><small>${esc(m.username)}, ${m.role}. HP ${esc(m.no_hp||'-')}</small></div>
-  ${admin()?'':`<div class="card"><b>Data pengontrak</b><div>Nama: ${esc(m.penyewa_nama||'-')}<br>Alamat asli: ${esc(m.alamat_asli||'-')}<br>Jumlah penghuni: ${m.jumlah_penghuni??'-'}</div>
-  ${btn('Ubah data pengontrak',()=>form('Data pengontrak',[['penyewa_nama','Nama pengontrak'],['alamat_asli','Alamat asli','area'],['jumlah_penghuni','Jumlah penghuni','number']],m,self))}</div>`}
-  ${btn('Ganti password',()=>form('Ganti password',[['password','Password baru (min. 6)','password']],{},self))} ${btn('Keluar',out,'b')}
-  ${admin()?`<h2>Akun warga</h2>${add('users','Tambah warga')}<p></p>${none(D.users.map(u=>`<div class="card"><b>${esc(u.username)} ${esc(u.nama)}</b><small>HP ${esc(u.no_hp)}</small>
-  ${u.penyewa_nama?`<div>Dikontrak: ${esc(u.penyewa_nama)}, ${u.jumlah_penghuni??'?'} orang. Asal: ${esc(u.alamat_asli)}</div>`:''}${ts(u)}${tools('users',u)}</div>`).join(''))}`:''}`;
- }
-};
-const ICON={Dashboard:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Pemasukan:'M4 21v-6h4v6zm6 0v-9h4v9zm6 0V9h4v12zM3 11l6-6 3 3 5-5h-3V1h7v7h-2V5l-7 7-3-3-4 4z',Pengeluaran:'M4 21V11h4v10zm6 0v-7h4v7zm6 0v-4h4v4zM3 4l1.5-1.5 5 4 3-2 6 5V7h2v7h-7v-2h3l-4-4-3 2z',Informasi:'M12 2a10 10 0 100 20 10 10 0 000-20zm-1.5 8h3v8h-3zm0-4h3v3h-3z',Profil:'M12 3a4.500 4.500 0 110 9 4.500 4.500 0 010-9zM3 21c0-10 18-10 18 0z'};
-const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-function render(){
-  acts=[];
-  const logo='<svg viewBox="0 0 40 40" aria-label="Logo RT"><path d="M3 12c12 0 17 8 17 23C8 34 3 25 3 12z" fill="#2257d6"/><path d="M38 3c0 13-6 19-18 18C20 9 27 3 38 3zM37 21c-1 10-7 15-17 14 2-10 8-14 17-14z" fill="#4c93ff"/></svg>';
-  $('#app').innerHTML=`<header>${page==='Dashboard'?logo+btn('<span style="font-size:24px">🔔</span>',()=>{page='Informasi';render()}):`<h1>${page}</h1><small>${esc(D.me.username)}</small>`}</header>${V[page]()}
-  <nav>${Object.keys(ICON).map(p=>btn(svg(ICON[p])+p,()=>{page=p;blok='';render();scrollTo(0,0)},p===page?'on':'')).join('')}</nav>`;
-  if($('#mode'))$('#mode').onchange=e=>{mode=e.target.value;render()};
-  for(const [id,set] of [['#jns',v=>jns=v],['#sts',v=>sts=v]]) if($(id))$(id).onchange=e=>{set(e.target.value);render()};
-  if($('#bln'))$('#bln').onchange=e=>{bulan=e.target.value||bulan;render()};
-  const sl=$('.slider');
-  if(sl)sl.onscroll=()=>document.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i===Math.round(sl.scrollLeft/(sl.clientWidth+10))));
-}
-load();
-</script>
+<script src="js/core.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/form.js"></script>
+<script src="js/komponen.js"></script>
+<script src="js/export.js"></script>
+<script src="menu/dashboard/dashboard.js"></script>
+<script src="menu/pemasukan/pemasukan.js"></script>
+<script src="menu/pengeluaran/pengeluaran.js"></script>
+<script src="menu/informasi/informasi.js"></script>
+<script src="menu/profil/profil.js"></script>
+<script src="menu/tutup-tahun/tutup-tahun.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
